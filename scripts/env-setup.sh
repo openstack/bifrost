@@ -7,7 +7,11 @@ set -euo pipefail
 # $PYTHON , $PIP and $VENV depending on venv install or not
 
 DEFAULT_PIP_ANSIBLE='>=10,<11'
-if ! python3 -c "import sys; assert sys.version_info >= (3, 10)" 2> /dev/null; then
+if ${PYTHON} -c "import sys; assert sys.version_info >= (3, 12)" 2> /dev/null; then
+    DEFAULT_PIP_ANSIBLE='>=14,<15'
+elif ${PYTHON} -c "import sys; assert sys.version_info >= (3, 11)" 2> /dev/null; then
+    DEFAULT_PIP_ANSIBLE='>=12,<13'
+elif ! ${PYTHON} -c "import sys; assert sys.version_info >= (3, 10)" 2> /dev/null; then
     DEFAULT_PIP_ANSIBLE='>=8,<9'
 fi
 
@@ -37,20 +41,17 @@ if [[ -z $BIFROST_COLLECTIONS_PATHS ]]; then
     export ANSIBLE_COLLECTIONS_PATH=${VENV}/collections
     BIFROST_COLLECTIONS_PATHS=$ANSIBLE_COLLECTIONS_PATH
 fi
+
+# Install explicit dependencies even when using openstack.cloud from source.
+${ANSIBLE_GALAXY} collection install -r ${ANSIBLE_COLLECTIONS_REQ} -p ${BIFROST_COLLECTIONS_PATHS}
+
 if [[ -n "$ANSIBLE_COLLECTION_SOURCE_PATH" ]]; then
     ${SUDO} mkdir -p "$BIFROST_COLLECTIONS_PATHS/ansible_collections/openstack"
     # Remove any existing collection install so re-runs (e.g. upgrade jobs) can
     # replace it with a symlink to the Zuul workspace checkout.
     ${SUDO} rm -rf "$BIFROST_COLLECTIONS_PATHS/ansible_collections/openstack/cloud"
     ${SUDO} ln -s "$ANSIBLE_COLLECTION_SOURCE_PATH" "$BIFROST_COLLECTIONS_PATHS/ansible_collections/openstack/cloud"
-fi
-
-# Install Collections
-if [[ -n "$ANSIBLE_COLLECTION_SOURCE_PATH" ]]; then
     echo "Using openstack ansible collection from $ANSIBLE_COLLECTION_SOURCE_PATH"
-else
-    echo "Installing ansible collections on $BIFROST_COLLECTIONS_PATHS"
-    ${ANSIBLE_GALAXY} collection install -r ${ANSIBLE_COLLECTIONS_REQ} -p ${BIFROST_COLLECTIONS_PATHS}
 fi
 
 # Symlink Collections to the playbook directory. This removes the need of setting

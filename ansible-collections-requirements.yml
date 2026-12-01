@@ -2,3 +2,6 @@ collections:
   - name: openstack.cloud
     version: '>=2.6.0'
     source: https://galaxy.ansible.com
+  - name: openvswitch.openvswitch
+    version: '>=2.2.2,<3.0.0'
+    source: https://galaxy.ansible.com

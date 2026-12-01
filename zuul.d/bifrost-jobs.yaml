@@ -211,6 +211,15 @@
     required-projects:
       - openstack/ansible-collections-openstack
 
+- job:
+    name: bifrost-tox-linters-ansible12
+    parent: bifrost-tox-linters
+    description: Validate playbooks with Ansible 12 and Python 3.11 on Bookworm
+    nodeset: debian-bookworm
+    vars:
+      python_version: '3.11'
+      tox_envlist: linters-ansible12
+
 # Master is the next SLURP (2027.1). Adjacent upgrade is from the previous
 # non-SLURP release (2026.2). Skip-level slurp upgrade is from the previous
 # SLURP (2026.1).
@@ -272,4 +281,3 @@
     nodeset: bifrost-ubuntu-noble-8GB
     timeout: 7200
     run: playbooks/ci/benchmark-ironic.yaml
-

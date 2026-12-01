@@ -2,7 +2,7 @@
 
 set -eu
 
-DEST="$(dirname $0)/../.tox/linters/collections"
+DEST="${BIFROST_LINT_COLLECTIONS_PATH:-$(dirname $0)/../.tox/linters/collections}"
 SOURCE="${ANSIBLE_COLLECTION_SOURCE_PATH:-../ansible-collections-openstack}"
 
 if [ ! -d "$SOURCE" ]; then
@@ -11,8 +11,13 @@ if [ ! -d "$SOURCE" ]; then
 fi
 
 rm -f "$DEST" || true
+mkdir -p "$DEST"
+ansible-galaxy collection install \
+    -r "$(dirname "$0")/../ansible-collections-requirements.yml" \
+    -p "$DEST"
+
 mkdir -p "$DEST/ansible_collections/openstack"
-rm -f "$DEST/ansible_collections/openstack/cloud"
+rm -rf "$DEST/ansible_collections/openstack/cloud"
 
 ln -s "$(realpath $SOURCE)" "$DEST/ansible_collections/openstack/cloud"
 
