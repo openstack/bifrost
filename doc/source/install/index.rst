@@ -114,7 +114,7 @@ need:
 Required packages
 =================
 
-To start with Bifrost you will need Python 3.6 or newer and the ``git`` source
+To start with Bifrost you will need Python 3.11 or newer and the ``git`` source
 code management tool.
 
 On CentOS/RHEL/Fedora:

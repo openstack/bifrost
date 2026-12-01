@@ -1,0 +1,11 @@
+---
+upgrade:
+  - |
+    Bifrost now requires Python 3.11 or newer. Upgrade any existing Bifrost
+    virtual environment using an older Python version before upgrading
+    Bifrost. Setup checks the virtual environment's Python version before
+    installing Python dependencies and rejects versions older than 3.11.
+    The Ansible 8 and Ansible 10 automatic fallbacks have been removed;
+    the defaults are Ansible 12 on Python 3.11 and Ansible 14 on Python 3.12
+    or newer. Explicit Ansible version/source overrides remain available
+    on supported Python versions.

@@ -6,13 +6,9 @@ set -euo pipefail
 # NOTE(pas-ha) the above exports some useful variables like
 # $PYTHON , $PIP and $VENV depending on venv install or not
 
-DEFAULT_PIP_ANSIBLE='>=10,<11'
+DEFAULT_PIP_ANSIBLE='>=12,<13'
 if ${PYTHON} -c "import sys; assert sys.version_info >= (3, 12)" 2> /dev/null; then
     DEFAULT_PIP_ANSIBLE='>=14,<15'
-elif ${PYTHON} -c "import sys; assert sys.version_info >= (3, 11)" 2> /dev/null; then
-    DEFAULT_PIP_ANSIBLE='>=12,<13'
-elif ! ${PYTHON} -c "import sys; assert sys.version_info >= (3, 10)" 2> /dev/null; then
-    DEFAULT_PIP_ANSIBLE='>=8,<9'
 fi
 
 ANSIBLE_COLLECTIONS_REQ=${ANSIBLE_COLLECTIONS_REQ:-$(dirname $0)/../ansible-collections-requirements.yml}

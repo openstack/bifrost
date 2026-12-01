@@ -3,9 +3,8 @@ upgrade:
   - |
     Bifrost now defaults to Ansible 14 (ansible-core 2.21) when its virtual
     environment uses Python 3.12 or newer. Hosts using Python 3.11, including
-    Debian Bookworm, now default to Ansible 12 (ansible-core 2.19). The existing
-    Ansible 10 fallback for Python 3.10 and Ansible 8 fallback for older Python
-    versions are unchanged. Explicit selections via ``ANSIBLE_PIP_VERSION``
+    Debian Bookworm, now default to Ansible 12 (ansible-core 2.19).
+    Explicit selections via ``ANSIBLE_PIP_VERSION``
     or ``ANSIBLE_SOURCE_PATH`` still take precedence.
   - |
     The Open vSwitch Ansible collection is now installed explicitly because

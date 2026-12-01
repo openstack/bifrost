@@ -123,6 +123,10 @@ VIRTUAL_ENV=${VENV}
 # If we're using a venv, we need to work around sudo not
 # keeping the path even with -E.
 PYTHON="${VENV}/bin/python3"
+if ! ${PYTHON} -c "import sys; assert sys.version_info >= (3, 11)" 2> /dev/null; then
+    echo "ERROR: Bifrost requires Python 3.11 or newer in ${VENV}." >&2
+    exit 1
+fi
 PIP="${SUDO} ${PYTHON} -m pip"
 if [[ "${BIFROST_TRACE:-}" != true ]]; then
     PIP="$PIP --quiet"
