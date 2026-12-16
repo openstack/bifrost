@@ -134,9 +134,18 @@
   set_fact:
     dib_env_vars_final: "{{ dib_env_vars_final | combine({'DIB_RELEASE': dib_os_release}) }}"
   when: dib_os_release is defined
+# New IPA-builder checkouts store elements inside the Python package. The
+# legacy dib symlink is not preserved by remote source-directory copying.
+- name: "Check for packaged IPA builder elements"
+  stat:
+    path: "{{ ipa_builder_git_folder }}/ironic_python_agent_builder/elements"
+  register: ipa_builder_packaged_elements
 - name: "Build ELEMENTS_PATH variable from IPA builder element folder"
   set_fact:
-    dib_elements_path: "{{ [ipa_builder_git_folder + '/dib'] }}"
+    dib_elements_path: >-
+      {{ [ipa_builder_git_folder + '/ironic_python_agent_builder/elements']
+         if ipa_builder_packaged_elements.stat.isdir | default(false)
+         else [ipa_builder_git_folder + '/dib'] }}
 - name: "Add existing ELEMENTS_PATH value if present"
   set_fact:
     dib_elements_path: "{{ dib_elements_path + [dib_env_vars_final['ELEMENTS_PATH']] }}"

@@ -1,0 +1,9 @@
+---
+fixes:
+  - |
+    Fixes IPA image builds with newer ironic-python-agent-builder source
+    checkouts, which store DIB elements in
+    ``ironic_python_agent_builder/elements``. Bifrost now uses that directory
+    when present, without relying on the legacy ``dib`` symlink, which is
+    omitted when copying local source checkouts. Older checkouts using a
+    ``dib`` directory remain supported.
